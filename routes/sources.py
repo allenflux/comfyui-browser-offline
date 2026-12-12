@@ -107,21 +107,8 @@ async def api_sync_source(request):
         return web.Response(status=400, text=ret.stdout + ret.stderr)
 
 async def api_get_all_sources(_):
-    source_url = 'https://github.com/talesofai/comfyui-browser/raw/main/data/sources.json'
+    # 离线模式直接读取包内 data/sources.json，避免每次请求阻塞等待 GitHub 超时
     file_path = path.join(browser_path, 'data/sources.json')
-    timeout = ClientTimeout(connect=2, total=4)
-
-    sources = {
-        "sources": []
-    }
-    try:
-        async with ClientSession(timeout=timeout) as session:
-            async with session.get(source_url) as resp:
-                if resp.ok:
-                    ret = await resp.text()
-                    sources = json.loads(ret)
-    except:
-        with open(file_path, 'r', encoding="utf-8") as f:
-            sources = json.load(f)
-
+    with open(file_path, 'r', encoding="utf-8") as f:
+        sources = json.load(f)
     return web.json_response(sources)
