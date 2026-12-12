@@ -1,0 +1,14 @@
+[project]
+name = "comfyui-browser-offline"
+description = "Offline-ready, memory-guarded repackaging of comfyui-browser with zero startup pip/network side effects and preflight RAM/VRAM OOM guards."
+version = "1.0.1"
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/allenflux/comfyui-browser-offline"
+Upstream = "https://github.com/talesofai/comfyui-browser"
+
+[tool.comfy]
+PublisherId = "thirdparty"
+DisplayName = "comfyui-browser (Offline)"
+Icon = ""
