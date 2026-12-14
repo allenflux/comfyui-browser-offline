@@ -1,4 +1,4 @@
-# comfyui-browser · 接线图册
+# Browser · 接线图册
 
 [返回节点索引](../README.md#catalog)
 
@@ -16,17 +16,7 @@
 
 工作流标识 `DifyTextGenerator //Browser`　·　菜单 `Browser`
 
-```mermaid
-flowchart LR
-    N["Dify Text Generator"]
-    A["dify_api_endpoint · STRING<br/>api_key · STRING"] -->|必填| N
-    B["query · STRING<br/>inputs_json_str · STRING"] -->|可选| N
-    N -->|输出| Z["STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Dify Text Generator · 接线图](art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -44,17 +34,7 @@ flowchart LR
 
 工作流标识 `LoadImageByUrl //Browser`　·　菜单 `Browser`
 
-```mermaid
-flowchart LR
-    N["Load Image By URL"]
-    A["url · STRING"] -->|必填| N
-    B["cache · BOOLEAN"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Load Image By URL · 接线图](art/node-002.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -68,15 +48,7 @@ flowchart LR
 
 工作流标识 `SelectInputs //Browser`　·　菜单 `Browser`
 
-```mermaid
-flowchart LR
-    N["Select Node Inputs"]
-    A["input_1 · COMBO<br/>input_2 · COMBO<br/>input_3 · COMBO<br/>input_4 · COMBO<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["input_1 · INPUT<br/>input_2 · INPUT<br/>input_3 · INPUT<br/>input_4 · INPUT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Select Node Inputs · 接线图](art/node-003.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -98,17 +70,7 @@ flowchart LR
 
 工作流标识 `UploadToRemote //Browser`　·　菜单 `Browser`
 
-```mermaid
-flowchart LR
-    N["Upload To Remote"]
-    A["remote_url · STRING<br/>extension · COMBO<br/>quality · INT<br/>embed_workflow · COMBO"] -->|必填| N
-    B["images · IMAGE<br/>extra · STRING<br/>track_id · STRING"] -->|可选| N
-    N --> Z["执行终点"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Upload To Remote · 接线图](art/node-004.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -128,17 +90,7 @@ flowchart LR
 
 工作流标识 `XyzPlot //Browser`　·　菜单 `Browser`
 
-```mermaid
-flowchart LR
-    N["XYZ Plot"]
-    A["images · IMAGE<br/>input_x · INPUT<br/>input_y · INPUT<br/>value_x · STRING<br/>另有 3 项"] -->|必填| N
-    B["input_z · INPUT"] -->|可选| N
-    N --> Z["执行终点"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![XYZ Plot · 接线图](art/node-005.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
