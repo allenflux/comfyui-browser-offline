@@ -18,10 +18,31 @@ import io
 from PIL import Image, ImageSequence, ImageOps
 import numpy as np
 import torch
-from ..utils import http_client
-
-
 import folder_paths
+
+
+def _download_image(url):
+    from urllib.parse import urlsplit
+    import requests
+    from requests.adapters import Retry
+    from .._media_guard import PublicHTTPSAdapter, validate_media_url
+
+    validate_media_url(url, default_port_only=False)
+    if urlsplit(url).fragment:
+        raise ValueError("图片链接不能包含 URL 片段。")
+    with requests.Session() as session:
+        session.trust_env = False
+        session.mount("https://", PublicHTTPSAdapter(max_retries=Retry(3, backoff_factor=0.1)))
+        with session.get(url, timeout=30, stream=True, allow_redirects=False) as response:
+            if response.status_code != 200:
+                raise ValueError(f"图片请求失败，状态码 {response.status_code}。")
+            content = bytearray()
+            for chunk in response.iter_content(65536):
+                if len(content) + len(chunk) > 32 * 1024 * 1024:
+                    raise ValueError("图片超过 32 MiB。")
+                content.extend(chunk)
+            return content
+
 
 class LoadImageByUrl:
     CATEGORY = "Browser"
@@ -49,25 +70,27 @@ class LoadImageByUrl:
     def filename(self):
         return hashlib.md5(self.url.encode()).hexdigest()[:48] + '.jpg'
 
-    def download_by_url(self):
-        input_dir = folder_paths.get_input_directory()
-        res = http_client().get(self.url)
-        if res.status_code == 200:
-            download_path = os.path.join(input_dir, self.filename())
-            with open(download_path, 'wb') as file:
-                file.write(res.content)
-            return res.content
-        else:
-            raise ValueError(f"Failed to load image from {self.url}: {res.status_code} {res.text}")
-
     def run(self, url, cache=True):
+        from pathlib import Path
+        import tempfile
+        from .._offline_paths import checked
         self.url = url
         input_dir = folder_paths.get_input_directory()
-        image_path = os.path.join(input_dir, self.filename())
-        if cache == False or not os.path.isfile(image_path):
-            img = Image.open(io.BytesIO(self.download_by_url())) 
-        else:
+        image_path = checked(self.filename(),[input_dir],{".jpg"})
+        if cache and os.path.isfile(image_path):
             img = Image.open(image_path)
+        else:
+            content = _download_image(url)
+            img=Image.open(io.BytesIO(content))
+            if img.format not in ("JPEG","PNG","GIF","WEBP") or img.width*img.height*getattr(img,"n_frames",1)>64000000:
+                raise ValueError("图片格式或像素总量超出限制。")
+            if cache:
+                with tempfile.NamedTemporaryFile(dir=input_dir,delete=False) as tmp:
+                    tmp.write(content)
+                try:
+                    os.replace(tmp.name,image_path)
+                finally:
+                    Path(tmp.name).unlink(missing_ok=True)
         output_images = []
         for i in ImageSequence.Iterator(img):
             i = ImageOps.exif_transpose(i)

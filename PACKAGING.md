@@ -1,3 +1,9 @@
+# comfyui-browser-offline 1.0.4
+
+按 URL 加载图片支持公网 HTTPS 直链。保留缓存、体积与像素限制。Dify 及上传授权不变。
+
+## 历史记录
+
 # Packaging & Hardening Summary — `comfyui-browser-offline`
 
 | Field | Value |
